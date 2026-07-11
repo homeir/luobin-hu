@@ -8,11 +8,13 @@
 
 ## 部署架构
 - Cloudflare Pages, 项目名 luobin-hu, 自定义域名 luobin.hu
-- 部署流程: npm run deploy (bump版本 -> build -> wrangler pages deploy)
-- Git/GitHub: 已初始化, 远程 https://github.com/homeir/luobin-hu.git (main 分支)
-- Wrangler 认证: 本地 .wrangler-home/ 目录 (OAuth token)
+- 自动部署: GitHub Actions (.github/workflows/deploy.yml), push to main 自动触发
+- 手动部署: npm run deploy (bump版本 -> build -> wrangler pages deploy)
+- Git/GitHub: https://github.com/homeir/luobin-hu.git (main 分支)
+- GitHub Secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN
+- Wrangler 认证: 本地 .wrangler-home/ 目录 (OAuth token, 仅手动部署用)
 - Cloudflare 账户: homeirr@gmail.com, Account ID: 0e35c4b70fec717c78a1ae6cfb9f2969
-- GitHub 账户: homeir (gh CLI 已认证, token scopes: gist, read:org, repo)
+- GitHub 账户: homeir (gh CLI 已认证, token scopes: gist, read:org, repo, workflow)
 
 ## 游戏功能
 - 5个世界模组: 草原/沙漠/雪地/宝石/夜晚
