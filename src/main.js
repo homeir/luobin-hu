@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { APP_VERSION } from "./version.js?v=0.1.56";
+import { APP_VERSION } from "./version.js?v=0.1.57";
 
 const game = document.querySelector("#game");
 const canvas = document.querySelector("#scene");
@@ -2267,8 +2267,8 @@ function createRealWorldPropModel(type) {
   }
 
   if (type === 30) {
-    addPropGroundPad(group, propMaterials.darkWood, 0.4, 0.4, 0.08, -0.46);
-    addPropBox(group, propMaterials.darkWood, 0.34, 0.08, 0.34, 0, -0.46, 0);
+    addPropGroundPad(group, propMaterials.metal, 0.4, 0.4, 0.08, -0.46);
+    addPropBox(group, propMaterials.metal, 0.34, 0.08, 0.34, 0, -0.46, 0);
     addPropBox(group, propMaterials.metal, 0.08, 0.58, 0.08, 0, -0.16, 0);
     const orb = new THREE.Mesh(lampOrbGeometry, lampBlock);
     orb.position.set(0, 0.25, 0);
