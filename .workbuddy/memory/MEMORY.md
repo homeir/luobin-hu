@@ -9,9 +9,10 @@
 ## 部署架构
 - Cloudflare Pages, 项目名 luobin-hu, 自定义域名 luobin.hu
 - 部署流程: npm run deploy (bump版本 -> build -> wrangler pages deploy)
-- 无 Git 仓库: 项目目录下没有 .git, 没有 GitHub 集成
+- Git/GitHub: 已初始化, 远程 https://github.com/homeir/luobin-hu.git (main 分支)
 - Wrangler 认证: 本地 .wrangler-home/ 目录 (OAuth token)
-- 账户: homeirr@gmail.com, Account ID: 0e35c4b70fec717c78a1ae6cfb9f2969
+- Cloudflare 账户: homeirr@gmail.com, Account ID: 0e35c4b70fec717c78a1ae6cfb9f2969
+- GitHub 账户: homeir (gh CLI 已认证, token scopes: gist, read:org, repo)
 
 ## 游戏功能
 - 5个世界模组: 草原/沙漠/雪地/宝石/夜晚
@@ -23,5 +24,4 @@
 - 输入: 触控摇杆 + 键盘鼠标, 支持桌面和平板
 
 ## 待办
-- 未集成 Git/GitHub: 无版本控制, 代码仅本地存在
 - Playwright 自动化测试未安装

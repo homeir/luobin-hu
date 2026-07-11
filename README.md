@@ -75,3 +75,30 @@ npm run deploy
 默认 Pages 项目名是 `luobin-hu`。如果 Cloudflare 里已有项目但名字不同，改 `package.json` 里的 `--project-name` 即可。
 
 Cloudflare 登录状态会保存在本项目的 `.wrangler-home/` 目录中，并且已经被 `.gitignore` 忽略。
+
+## 自动部署 (GitHub Actions)
+
+推送到 `main` 分支会自动触发 GitHub Actions 构建并部署到 Cloudflare Pages。
+
+### 首次配置
+
+需要在 GitHub 仓库设置两个 Secrets（Settings → Secrets and variables → Actions）：
+
+| Secret | 值 | 说明 |
+|--------|------|------|
+| `CLOUDFLARE_ACCOUNT_ID` | `0e35c4b70fec717c78a1ae6cfb9f2969` | 已配置 |
+| `CLOUDFLARE_API_TOKEN` | 在 Cloudflare 创建 | 见下方步骤 |
+
+创建 Cloudflare API Token：
+
+1. 打开 https://dash.cloudflare.com/profile/api-tokens
+2. 点击 **Create Token** → **Edit Cloudflare Workers** 模板（或自定义）
+3. 权限选择：**Account → Cloudflare Pages → Edit**
+4. 创建后复制 Token
+5. 运行以下命令设置到 GitHub：
+
+```sh
+gh secret set CLOUDFLARE_API_TOKEN --repo homeir/luobin-hu
+```
+
+粘贴 Token 后回车。之后每次 `git push origin main` 即自动部署。
