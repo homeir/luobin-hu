@@ -1,0 +1,79 @@
+Original prompt: 我想要在游戏中加入好几个模组，这样我就能玩到不同的地方和不同的世界。请帮我安排好几个世界，并且加一个切换按键。
+
+Notes:
+- Added multiple worlds with a WORLD button: Grass, Desert, Snow, Gem, Night.
+- SAFE now forces the player back to a freshly cleared ground landing pad in the current world.
+- Verified on a tablet-sized viewport that START, WORLD, and SAFE are visible and clickable.
+- The develop-web-game Playwright helper could not run because this project does not have the `playwright` package installed; manual in-app browser verification passed.
+- Added saved inventory state in browser storage for hotbar/backpack/selected gear.
+- Added a small CLR inventory button that requires two taps before clearing.
+- Verified selected item persistence after reload, and verified CLR two-tap clearing on a tablet-sized viewport.
+- Strengthened inventory saving with a backup storage key, cookie fallback, save-on-exit, and safer loading that skips invalid saves instead of clearing hotbar.
+- Added villages for every world mod and human villagers that walk around village homes.
+- Villagers can be targeted; ATK/dig/place interaction greets them and reads simple English words like "hello", "friend", and "village".
+- Added hidden page state counters for animals/humans/zombies/chunks so browser checks can confirm entity spawning without changing the player UI.
+- Local checks passed: syntax check, build, meadow start produced 4 humans with no page errors, and switching to Desert produced humans too.
+- Added per-world saved block edits so dug and placed blocks survive reloads/exits.
+- Added a small RST button for resetting only the current world's block edits; it requires two taps before restoring the world.
+- Local isolated-port browser check passed: placing a block changed edits from 49 to 50, reload kept 50, double-tapping RST restored 49 and stayed 49 after reload.
+- Changed ATK/dig hits on villagers from greeting to defeat: villagers are removed and drop a floating pixel meat block item.
+- Added the new food item "肉块" (`meat_villager`) so the drop can be collected like other meat.
+- Local checks passed: syntax check, build, in-browser start with no console errors; browser aiming at a villager was not reliable enough for a full visual hit test.
+- Added 5 HP to villagers. Each ATK/dig hit now reduces villager HP by 1 and only the fifth hit defeats the villager and drops `meat_villager`.
+- Local in-browser check passed: meadow spawn showed four villagers with hidden HP state `5,5,5,5` and no console errors.
+- Added a real-mineral expansion with 56 new mineral blocks, including quartz, calcite, fluorite, pyrite, malachite, lapis lazuli, corundum, beryl, cinnabar, spodumene, kyanite, and more.
+- Connected the new mineral blocks to block rendering, the craft/catalog list, stone sounds, pickaxe area digging, starter mineral samples, and underground generation.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page responded on port 5173, and a static integration check counted 56 mineral definitions.
+- The develop-web-game Playwright helper still cannot run because the `playwright` package is not available to the helper script.
+- Published v0.1.43 to Cloudflare Pages with `npx wrangler@latest`; verified `https://luobin.hu/src/version.js?v=0.1.43` returns `APP_VERSION = "0.1.43"`.
+- Added animal-vs-animal combat: animals now search nearby animals, chase them, attack on cooldown, lose HP, wobble when hit, and drop their normal meat when defeated by another animal.
+- Added visible animal HP bars above animals and `Animal HP current/max` readout when targeting animals. Player attacks now reduce animal HP first; tools deal more damage.
+- Local checks passed: syntax check, build, local HTTP page response, and published v0.1.44 to Cloudflare Pages. Verified `https://luobin.hu/src/version.js?v=0.1.44` returns `APP_VERSION = "0.1.44"`.
+- Replaced the old flat item swatches in the hotbar, backpack, crafting inventory, crafting grid, output slot, and recipe book with stylized realistic item icons. Blocks now look more like small 3D blocks, minerals like faceted gems, tools like tools, food like meat pieces, gear like armor/shields, and furniture like small objects.
+- Local checks passed: syntax check, build, local HTTP page and CSS response. Published v0.1.45 and verified `https://luobin.hu/src/version.js?v=0.1.45` returns `APP_VERSION = "0.1.45"`.
+- Added in-world realistic object models for furniture/utility blocks: chairs, tables, chests, bookshelves, beds, furnaces, and lamps now render as small 3D props instead of plain cubes. They remain targetable and breakable.
+- Upgraded dropped block items: minerals drop as gem-like clusters, ore/stone/dirt/sand as small rubble, leaves as leafy clumps, logs as small round logs, and furniture drops as miniature props.
+- Added a small starter real-object sample row near spawn so the new realistic objects are visible at the beginning of a world.
+- Local checks passed: syntax check, build, local HTTP page/main.js response. Published v0.1.46 and verified `https://luobin.hu/src/version.js?v=0.1.46` returns `APP_VERSION = "0.1.46"`.
+- Added small usable gadgets: 急救包, 能量星, 随身灯, 磁铁, 回家石. They appear in the catalog/recipe book, can be saved in hotbar/backpack, can drop as small 3D objects, and starter gadget drops spawn near the player.
+- Added a dedicated `USE` touch button that appears only when a gadget is selected. Keyboard `U` also uses the selected gadget. Effects include healing, energy refill, temporary player light, larger pickup radius, and safe-position rescue.
+- Local checks passed: syntax check, build, local HTTP page/script response. Playwright helper still cannot run because the package is missing. Published v0.1.47 and verified `https://luobin.hu/src/version.js?v=0.1.47` returns `APP_VERSION = "0.1.47"`.
+- Added wooden doors to village houses and to the crafting catalog. Doors render as thin prop models, can be broken/collected/placed, and are passable so they do not trap the player.
+- Added a small contextual `OPEN`/`SHUT` door button that appears near doors and rotates the door open or closed.
+- Removed the dark label strips under hotbar, backpack, crafting, output, and recipe items, then re-centered the item icons.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/script/CSS response. Playwright helper still cannot run because the package is missing.
+- Published v0.1.48 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.48` returns `APP_VERSION = "0.1.48"`.
+- Removed the generated furniture from village house interiors. New village houses now keep only the wooden door inside/at the doorway, with no chest, bed, or lamp placed inside.
+- Local checks passed: `node --check src/main.js`, `npm run build`; Playwright helper still cannot run because the package is missing.
+- Published v0.1.49 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.49` returns `APP_VERSION = "0.1.49"`.
+- Removed starter gifts from the spawn/start area: new worlds no longer place starter ore samples, real-object samples, or gadget drops near the player.
+- Added cleanup for old saved starter samples around spawn so prior worlds can lose the old display ores/furniture without clearing natural underground ore veins.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/script response. Playwright helper still cannot run because the package is missing.
+- Published v0.1.50 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.50` returns `APP_VERSION = "0.1.50"`.
+- Fixed door collision so closed doors block the player and open doors allow passage. Closing a door while standing in it now shows `Move away` instead of trapping the player.
+- Added small ground pads to realistic props and doors so chairs, tables, chests, shelves, beds, furnaces, lamps, and doors no longer look like they have an empty void underneath.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/script response. Playwright helper still cannot run because the package is missing.
+- Published v0.1.51 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.51` returns `APP_VERSION = "0.1.51"`.
+- Upgraded the old gadget-only `USE` button into a universal selected-item action button: blocks show `PUT`, tools show `DIG`, food shows `EAT`, gear shows `WEAR`, and gadgets show `USE`.
+- Gear now gets an explicit `WEAR` action prompt instead of relying only on automatic selection behavior, so every main item kind has a visible touch action.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/script response. Playwright helper still cannot run because the package is missing.
+- Published v0.1.52 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.52` returns `APP_VERSION = "0.1.52"`.
+- Fixed block placement duplication: `PUT` now requires the selected block to exist in hotbar/backpack and consumes one item when placed, so beds/furnaces/doors and other blocks no longer multiply when used.
+- Crafted block/food/gadget results are now added to the hotbar/backpack before selection, so placing or eating the crafted item uses a real inventory item instead of a free copy.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/script response. Playwright helper still cannot run because the package is missing.
+- Published v0.1.53 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.53` returns `APP_VERSION = "0.1.53"`.
+- Removed the old separate `＋` place button from the touch action pad. The universal selected-item button now sits in that top-right slot and handles `PUT/DIG/EAT/WEAR/USE`.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/CSS response. Playwright helper still cannot run because the package is missing.
+- Published v0.1.54 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.54` returns `APP_VERSION = "0.1.54"`.
+- Added usable red beds and chairs. Pressing `PUT` near a bed at night starts a 1-second sleep and skips to morning; pressing `PUT` near a chair sits down, and pressing `PUT` again stands up.
+- Sitting or sleeping now pauses player movement and clears the movement stick so the player does not slide away while using furniture.
+- Local checks passed: `node --check src/main.js`, `npm run build`, local HTTP page/script response. Playwright helper still cannot run because the `playwright` package is missing.
+- Published v0.1.55 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.55` returns `APP_VERSION = "0.1.55"` and the deployed script includes the furniture sleep/sit code.
+- Added simple uses for more placed objects: tables open the crafting table, chests open the inventory/crafting view, bookshelves show and read a simple English word, furnaces toggle on/off with warm light, and lamps toggle on/off with a steady light.
+- Lit furnaces now warm the player when nearby, slowly restoring energy and showing `Warm` in the survival gear/status text.
+- Local checks passed: `node --check src/main.js`, `npm run build`, and local HTTP page/script response. Playwright helper still cannot run because the `playwright` package is missing.
+- Published v0.1.56 to Cloudflare Pages and verified `https://luobin.hu/src/version.js?v=0.1.56` returns `APP_VERSION = "0.1.56"` and the deployed script includes the furnace/lamp/table/chest/bookshelf use code.
+
+TODO:
+- Add more world-specific animals, buildings, or learning challenges later.
+- Install or add Playwright later if full automated web-game testing is needed.

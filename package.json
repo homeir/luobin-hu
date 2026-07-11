@@ -1,0 +1,25 @@
+{
+  "name": "luobin-hu-block-world",
+  "version": "0.1.56",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/homeir/luobin-hu.git"
+  },
+  "homepage": "https://luobin.hu",
+  "scripts": {
+    "dev": "python3 -m http.server 5173 --bind 0.0.0.0",
+    "build": "node scripts/prepare-pages.mjs",
+    "cf:login": "HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler login",
+    "cf:login:manual": "HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler login --browser=false",
+    "cf:logout": "HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler logout",
+    "cf:whoami": "HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler whoami",
+    "cf:create": "HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler pages project create luobin-hu --production-branch main",
+    "cf:dns": "node scripts/configure-cloudflare-dns.mjs",
+    "cf:domains": "HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs node scripts/list-pages-domains.mjs",
+    "version:bump": "node scripts/bump-version.mjs",
+    "deploy": "npm run version:bump && npm run build && HOME=$PWD/.wrangler-home WRANGLER_WRITE_LOGS=false WRANGLER_LOG_PATH=.wrangler/logs wrangler pages deploy .deploy --project-name luobin-hu --branch main"
+  },
+  "devDependencies": {}
+}

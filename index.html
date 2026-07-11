@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>方块世界</title>
+    <link rel="stylesheet" href="./src/styles.css?v=0.1.56" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="scene" aria-label="方块世界游戏画面"></canvas>
+
+      <div class="hud top-hud">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>方块世界</span>
+        </div>
+        <div class="readout" id="readout">草方块</div>
+      </div>
+
+      <div class="crosshair" aria-hidden="true"></div>
+
+      <div class="lesson-badge" id="lessonBadge" aria-live="polite">
+        <span id="lessonPrompt">目标：猎一只羊</span>
+        <strong id="lessonWord">?</strong>
+      </div>
+
+      <div class="survival-badge" id="survivalBadge" aria-live="polite">
+        <span class="survival-time" id="survivalTime">白天 01:00</span>
+        <span class="health-meter" id="healthMeter" aria-label="HP 5/5">
+          <span class="health-label">HP</span>
+          <span class="health-bar" id="healthBar" aria-hidden="true">
+            <span class="health-cell filled"></span>
+            <span class="health-cell filled"></span>
+            <span class="health-cell filled"></span>
+            <span class="health-cell filled"></span>
+            <span class="health-cell filled"></span>
+          </span>
+        </span>
+        <span class="survival-gear" id="survivalGear">无护具</span>
+      </div>
+
+      <button class="craft-toggle" id="craftToggle" type="button" aria-label="打开合成栏">合成</button>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="关闭音效">♪</button>
+      <button class="world-toggle" id="worldToggle" type="button" aria-label="切换世界">WORLD</button>
+      <button class="clear-inventory" id="clearInventory" type="button" aria-label="清空物品栏">CLR</button>
+      <button class="reset-world" id="resetWorld" type="button" aria-label="重置世界改动">RST</button>
+
+      <div class="start-layer" id="startLayer">
+        <div class="start-panel">
+          <button class="start-button" id="startButton" type="button">开始</button>
+          <div class="version-badge" id="versionBadge">v0.1.56</div>
+        </div>
+      </div>
+
+      <div class="hotbar" id="hotbar" aria-label="方块选择栏"></div>
+
+      <div class="craft-panel hidden" id="craftPanel" aria-label="合成栏">
+        <div class="craft-window">
+          <div class="craft-head">
+            <span>合成</span>
+            <button class="craft-close" id="craftClose" type="button" aria-label="关闭合成栏">×</button>
+          </div>
+          <div class="craft-content">
+            <div class="craft-body">
+              <div class="craft-grid" id="craftGrid">
+                <button class="craft-cell" data-craft-index="0" type="button" aria-label="合成格 1"></button>
+                <button class="craft-cell" data-craft-index="1" type="button" aria-label="合成格 2"></button>
+                <button class="craft-cell" data-craft-index="2" type="button" aria-label="合成格 3"></button>
+                <button class="craft-cell" data-craft-index="3" type="button" aria-label="合成格 4"></button>
+                <button class="craft-cell" data-craft-index="4" type="button" aria-label="合成格 5"></button>
+                <button class="craft-cell" data-craft-index="5" type="button" aria-label="合成格 6"></button>
+                <button class="craft-cell" data-craft-index="6" type="button" aria-label="合成格 7"></button>
+                <button class="craft-cell" data-craft-index="7" type="button" aria-label="合成格 8"></button>
+                <button class="craft-cell" data-craft-index="8" type="button" aria-label="合成格 9"></button>
+              </div>
+              <div class="craft-arrow" aria-hidden="true">›</div>
+              <button class="craft-output" id="craftOutput" type="button" aria-label="合成结果"></button>
+            </div>
+            <div class="craft-library">
+              <div class="craft-section">
+                <div class="craft-section-title">背包</div>
+                <div class="item-grid backpack-grid" id="backpackInventory"></div>
+              </div>
+              <div class="craft-section">
+                <div class="craft-section-title">物品</div>
+                <div class="item-grid" id="craftInventory"></div>
+              </div>
+              <div class="craft-section">
+                <div class="craft-section-title">配方</div>
+                <div class="recipe-grid" id="recipeBook"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-zone">
+        <div class="joystick" id="joystick">
+          <div class="joystick-knob" id="joystickKnob"></div>
+        </div>
+
+        <div class="action-pad">
+          <button class="round-action attack-action" data-action="attack" type="button" aria-label="攻击">ATK</button>
+          <button class="round-action jump-action" data-action="jump" type="button" aria-label="跳跃">⌃</button>
+          <button class="round-action door-action hidden" data-action="door" type="button" aria-label="开门">OPEN</button>
+          <button class="round-action use-action hidden" data-action="use" type="button" aria-label="使用物品">USE</button>
+          <button class="round-action safe-action" data-action="safe" type="button" aria-label="回到安全位置">SAFE</button>
+          <button class="round-action eat-action" data-action="eat" type="button" aria-label="吃肉">吃</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./src/main.js?v=0.1.56"></script>
+  </body>
+</html>
